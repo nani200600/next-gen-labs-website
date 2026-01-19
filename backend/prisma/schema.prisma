@@ -1,0 +1,23 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContactSubmission {
+  id            Int      @id @default(autoincrement())
+  schoolName    String   @map("school_name")
+  contactPerson String   @map("contact_person")
+  email         String
+  phone         String?  // Optional field
+  message       String   @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("contact_submissions")
+}
